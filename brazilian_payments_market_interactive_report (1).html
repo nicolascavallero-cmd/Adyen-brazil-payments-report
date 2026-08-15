@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brazilian Payments Ecosystem: Strategic Analysis & Interactive Report</title>
+    
+    <!-- Chosen Palette: Slate & Teal Harmony (Light warm slate background, Slate-900 typography, Teal and Indigo strategic accents) -->
+    <!-- Application Structure Plan: Designed as a dynamic executive intelligence dashboard organized into 6 thematic modules: 
+         1. Macro Sizing & Dual-Rail Architecture (Unified KPI header, volume comparison, average ticket analysis)
+         2. Card Rail Dynamics & Specialized Growth Vectors (Modal divergence, NFC curve, SoftPOS & recurring surge)
+         3. Interest-Free Installment (PSJ) Financing & Interactive Simulator (Channel splitting, tenor tranches, interactive purchase simulator)
+         4. Pix P2B Commercial Expansion & Open Finance Innovation (P2P vs P2B shift, ITP and Pix Automático feature matrix)
+         5. Cross-Border Outbound Spending & Asian Trade Corridors (Destination distribution, sectoral growth metrics)
+         6. Enterprise Action Matrix & Interactive Slide Deck Explorer (Filterable strategy cards, 10-slide executive presentation viewer)
+         Why: This structure transforms static multi-page text into an interactive strategic tool, allowing executives to filter by business objective, simulate installment economics, and analyze rail performance. -->
+    <!-- Visualization & Content Choices:
+         - Macro Volumes -> Dynamic Bar Chart (Chart.js Canvas) -> Toggle between BRL Volume & Average Ticket Size -> Direct comparison of scale vs ticket -> Chart.js
+         - Contactless Penetration -> Line Chart with area fill -> Hover tooltips -> Shows 5-year adoption curve from 8% to 74.8% -> Chart.js
+         - PSJ Channel Split -> Stacked Bar Chart -> Hover inspection -> Demonstrates À Vista vs PSJ distribution across sales channels -> Chart.js
+         - Pix P2B Shift -> Multi-line Chart -> Interactive legend toggle -> Highlights 38 percentage point P2B expansion -> Chart.js
+         - Outbound Spend -> Horizontal/Vertical Bar Chart -> Destination breakdown -> Emphasizes +36.9% Asian corridor growth -> Chart.js
+         - Interactive Installment Simulator -> Vanilla JS dynamic calculator -> Real-time input adjustments -> Explains PSJ mechanics for merchants -> Custom JS/DOM
+         - Presentation Deck Viewer -> Interactive tabbed slide explorer -> Click-to-view slides -> Prepares executives for board presentations -> Custom JS/DOM
+         - Confirming NO SVG elements or Mermaid JS used. Icons utilize FontAwesome CSS classes or Unicode/HTML containers. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .gradient-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
+        }
+
+        .gradient-accent {
+            background: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 glass-card border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-lg gradient-accent flex items-center justify-center text-white font-bold text-lg">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="font-bold text-lg text-slate-900 tracking-tight">BrazilPay Insights</span>
+                </div>
+                <div class="hidden lg:flex space-x-6 text-sm font-semibold text-slate-600">
+                    <a href="#macro" class="hover:text-teal-600 transition-colors">1. Macro Sizing</a>
+                    <a href="#cards" class="hover:text-teal-600 transition-colors">2. Card Dynamics</a>
+                    <a href="#financing" class="hover:text-teal-600 transition-colors">3. PSJ Financing</a>
+                    <a href="#pix" class="hover:text-teal-600 transition-colors">4. Pix P2B Surge</a>
+                    <a href="#crossborder" class="hover:text-teal-600 transition-colors">5. Cross-Border</a>
+                    <a href="#strategy" class="hover:text-teal-600 transition-colors">6. Strategy Matrix</a>
+                    <a href="#deck" class="hover:text-teal-600 transition-colors">7. Deck Explorer</a>
+                    <a href="#ai-studio" class="text-teal-600 hover:text-teal-700 font-bold transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>8. AI Co-Pilot</a>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="text-xs bg-teal-50 text-teal-700 px-3 py-1.5 rounded-full font-semibold border border-teal-200 hidden sm:inline-block">
+                        <i class="fa-solid fa-calendar-days text-teal-600 mr-1.5"></i> Q1 2026 Executive Data
+                    </span>
+                    <a href="#simulator" class="text-xs bg-slate-900 hover:bg-slate-800 text-white font-semibold px-3 py-1.5 rounded-lg transition-all shadow-sm">
+                        <i class="fa-solid fa-calculator mr-1"></i> PSJ Simulator
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Executive Header Banner -->
+    <header class="gradient-header text-white py-14 px-4 sm:px-6 lg:px-8 shadow-xl">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center space-x-2 bg-teal-500/20 text-teal-200 text-xs font-semibold px-3 py-1 rounded-full border border-teal-400/30 mb-4">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Strategic Report & Executive Intelligence Dashboard</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        The Brazilian Payments Ecosystem
+                    </h1>
+                    <p class="mt-3 text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
+                        An executive analysis of Brazil’s dual-rail payment architecture—balancing credit card dominance in consumer installment financing with the exponential growth of Central Bank instant settlement rail, Pix.
+                    </p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/15 max-w-sm w-full space-y-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-teal-300 flex items-center justify-between">
+                        <span>Ecosystem Highlights</span>
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="space-y-2 text-xs text-slate-200">
+                        <div class="flex justify-between border-b border-white/10 pb-1.5">
+                            <span>Pix Annual Run-Rate:</span>
+                            <span class="font-bold text-teal-300">R$ 35.0T+ (FY25)</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/10 pb-1.5">
+                            <span>Q1 2026 Card Processing:</span>
+                            <span class="font-bold text-blue-300">R$ 1.10 Trillion</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/10 pb-1.5">
+                            <span>In-Person NFC Penetration:</span>
+                            <span class="font-bold text-amber-300">74.8% of Face-to-Face</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Pix P2B Market Share:</span>
+                            <span class="font-bold text-emerald-300">43.0% of Pix Ops</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Key Performance Indicators -->
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                    <div class="text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Annual Pix Volume</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-teal-300">R$ 35.0T+</div>
+                    <div class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-arrow-trend-up text-emerald-400 mr-1"></i>+33.8% YoY (80B Trans)</div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                    <div class="text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">Q1 2026 Card Volume</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-blue-300">R$ 1.10T</div>
+                    <div class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-arrow-trend-up text-blue-300 mr-1"></i>+8.3% YoY (11.7B Trans)</div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                    <div class="text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">PSJ Share in Credit</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-amber-300">43.2%</div>
+                    <div class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-credit-card text-amber-300 mr-1"></i>R$ 390.5B Interest-Free</div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
+                    <div class="text-xs font-medium text-slate-300 uppercase tracking-wider mb-1">SoftPOS Growth (2-Yr)</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-purple-300">+1,188%</div>
+                    <div class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-mobile-screen text-purple-300 mr-1"></i>R$ 27.13B in 1T26</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <!-- SECTION 1: MACRO MARKET SIZING -->
+        <section id="macro" class="space-y-6">
+            <div class="border-l-4 border-teal-600 pl-4">
+                <span class="text-xs font-bold text-teal-600 uppercase tracking-wider">Module 1</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Macro Market Sizing & Dual-Rail Architecture</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Understanding the co-existence of Central Bank instant settlement rails and traditional open-loop card acquiring networks.
+                </p>
+            </div>
+
+            <!-- Introductory Paragraph Required by Instructions -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm leading-relaxed text-slate-700 text-sm sm:text-base space-y-3">
+                <p>
+                    <strong>Section Overview:</strong> The Brazilian payments ecosystem operates under a dual-rail architecture created by proactive regulatory mandates from the Central Bank of Brazil (BCB) working alongside the card acquiring framework governed by Abecs. Rather than competing directly for the same economic function, cards and Pix serve distinct operational roles: <strong>Pix provides real-time account-to-account liquidity</strong> (processing over R$ 35 Trillion annually across 80 billion transactions), while <strong>credit cards act as the primary consumer credit extension tool</strong> (processing R$ 810.2 Billion in Q1 2026).
+                </p>
+                <p class="text-xs text-slate-500 italic">
+                    <i class="fa-solid fa-info-circle text-teal-600 mr-1"></i> Use the interactive controls below to switch between transacted BRL volume and average purchase ticket size to observe structural spend divergence.
+                </p>
+            </div>
+
+            <!-- NEW: 24-Month Aggregated Market Share Stacked Bar Chart -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 bg-teal-50 text-teal-700 text-xs font-bold px-2.5 py-1 rounded-md mb-1">
+                            <i class="fa-solid fa-chart-column text-teal-600"></i>
+                            <span>24-Month Aggregated Commercial Market Trajectory</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Total Commercial Volume & Share Shift (1T24 – 1T26)</h3>
+                        <p class="text-xs text-slate-500">Aggregated quarterly volume share across Credit, Debit, Prepaid, and Pix P2B (Commercial Pix Only).</p>
+                    </div>
+                    <div class="bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 text-right shrink-0">
+                        <div class="text-[10px] uppercase font-bold text-slate-500">Total Commercial Volume (1T26)</div>
+                        <div class="text-lg font-extrabold text-teal-700">R$ 1.76 Trillion</div>
+                        <div class="text-[10px] text-emerald-600 font-semibold"><i class="fa-solid fa-arrow-trend-up mr-0.5"></i>+49.4% Aggregated Growth vs 1T24</div>
+                    </div>
+                </div>
+
+                <div class="chart-container" style="height: 380px;">
+                    <canvas id="aggregated24mChart"></canvas>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-slate-100 text-xs text-slate-600">
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-150 space-y-1">
+                        <span class="font-bold text-teal-700 block"><i class="fa-solid fa-bolt mr-1"></i> Pix P2B Surge:</span>
+                        <p class="text-[11px] leading-tight text-slate-600">Pix P2B expanded from <strong>15.2% share in 1T24 to 35.2% in 1T26</strong>, becoming Brazil's fastest-growing commercial payment method.</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-150 space-y-1">
+                        <span class="font-bold text-blue-700 block"><i class="fa-solid fa-credit-card mr-1"></i> Credit Card Anchor:</span>
+                        <p class="text-[11px] leading-tight text-slate-600">Credit cards grew from R$ 670B (1T24) to R$ 810B (1T26), maintaining a dominant <strong>46.0% market share</strong> driven by installment financing.</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-150 space-y-1">
+                        <span class="font-bold text-sky-700 block"><i class="fa-solid fa-arrow-down-wide-short mr-1"></i> Debit Substitution:</span>
+                        <p class="text-[11px] leading-tight text-slate-600">Debit card share declined from <strong>20.4% in 1T24 to 13.4% in 1T26</strong> as immediate purchases migrated directly to Pix P2B.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Interactive Chart Block -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Payment Instrument Metrics (Q1 2026)</h3>
+                                <p class="text-xs text-slate-500">Comparative scale across Credit, Debit, Prepaid, and Pix Monthly Run-Rates.</p>
+                            </div>
+                            <div class="inline-flex p-1 bg-slate-100 rounded-lg text-xs font-semibold text-slate-600 self-start sm:self-auto">
+                                <button id="btnVol" onclick="updateMacroChart('vol')" class="px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm transition-all">Transacted Volume</button>
+                                <button id="btnTicket" onclick="updateMacroChart('ticket')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition-all">Avg Ticket Size</button>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="macroInteractiveChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600 flex items-center justify-between">
+                        <span><i class="fa-solid fa-circle-info text-teal-600 mr-1"></i> <strong>Key Metric:</strong> Credit Cards account for 73.6% of all card volume due to high-ticket financing.</span>
+                        <span class="font-semibold text-slate-800">Source: Abecs & BCB Q1 2026</span>
+                    </div>
+                </div>
+
+                <!-- Structured Highlights Box -->
+                <div class="space-y-4 flex flex-col justify-between">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center space-x-3 text-teal-700">
+                            <div class="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center font-bold text-teal-600">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm">Pix Instant Throughput</h4>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Pix handles over R$ 3.0 Trillion per month, achieving a historic single-day peak of <strong>313.3 million transactions</strong> on December 5, 2025.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center space-x-3 text-blue-700">
+                            <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center font-bold text-blue-600">
+                                <i class="fa-solid fa-credit-card"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm">Credit Rail Velocity</h4>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Credit card average ticket reached <strong>R$ 148.75</strong>, nearly 3x debit card tickets (R$ 58.91), confirming its position as an installment budgeting tool.
+                        </p>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5 rounded-xl shadow-sm space-y-2">
+                        <div class="text-xs font-semibold text-teal-400 uppercase tracking-wider">Strategic Comparison</div>
+                        <h4 class="font-bold text-base">Brazil vs China Digital Models</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Unlike China's closed-loop wallet ecosystem (Alipay/WeChat), Brazil operates an open-loop, BCB-mandated interoperable rail (Pix) coexisting with scheme credit card installment rails.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CARD RAIL DYNAMICS & HIGH GROWTH VECTORS -->
+        <section id="cards" class="space-y-6">
+            <div class="border-l-4 border-indigo-600 pl-4">
+                <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Module 2</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Card Rail Dynamics & High-Growth Vectors</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Modal divergence between expanding credit volume and Pix-driven debit card substitution, alongside accelerating specialized technologies.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm leading-relaxed text-slate-700 text-sm sm:text-base space-y-3">
+                <p>
+                    <strong>Section Overview:</strong> Total card processing reached R$ 1.10 Trillion in Q1 2026 (+8.3% YoY) across 11.7 billion transactions (132 million daily ops). However, modal divergence is distinct: <strong>Credit cards expanded +12.8% YoY</strong> due to structured budgeting demand, while <strong>Debit cards slowed to +2.4% YoY growth</strong> as consumers substituted immediate debit card usage with Pix. Concurrently, specialized card vectors—such as Contactless NFC (74.8% in-person share), Tap on Phone (+114.6% YoY), and Recurring Billing (+36.0% YoY)—are experiencing hyper-growth.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Specialized Segments Chart -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Accelerating Technology Segments</h3>
+                                <p class="text-xs text-slate-500">Comparing 1T25 vs 1T26 Transacted Volume (BRL Billions)</p>
+                            </div>
+                            <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-md">YoY Comparison</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="specializedSegmentsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
+                        <i class="fa-solid fa-mobile-retro text-indigo-600 mr-1"></i>
+                        <strong>SoftPOS Surge:</strong> Tap on Phone expanded 1,188.8% over two years (from R$ 2.11B in 1T24 to R$ 27.13B in 1T26), eliminating physical POS hardware requirements.
+                    </div>
+                </div>
+
+                <!-- NFC Adoption Timeline Chart -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">In-Person Contactless (NFC) Adoption Curve</h3>
+                                <p class="text-xs text-slate-500">% Share of Face-to-Face Card Transactions (2021 – 2026)</p>
+                            </div>
+                            <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md">74.8% Penetration</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="nfcAdoptionChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
+                        <i class="fa-solid fa-wifi text-emerald-600 mr-1"></i>
+                        <strong>Demographic Insight:</strong> 72% of Brazilian consumers pay via NFC, with penetration reaching 88% among ages 18–24 and 82% among ages 25–34.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: CONSUMER FINANCING & INTEREST-FREE INSTALLMENTS -->
+        <section id="financing" class="space-y-6">
+            <div class="border-l-4 border-amber-500 pl-4">
+                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Module 3</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Consumer Financing & Interest-Free Installments (PSJ)</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Analyzing Parcelado Sem Juros (PSJ)—the merchant-subsidized credit framework powering 43.2% of credit card purchases.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm leading-relaxed text-slate-700 text-sm sm:text-base space-y-3">
+                <p>
+                    <strong>Section Overview:</strong> In Brazil, credit cards act as point-of-sale budgeting lines rather than short-term charge cards. In Q1 2026, interest-free installments (<em>Parcelado Sem Juros - PSJ</em>) represented <strong>43.2% (R$ 390.5 Billion)</strong> of total credit card volume. According to Central Bank data, <strong>74.7% of all outstanding credit card debt carries zero interest</strong>, functioning as merchant-subsidized working capital financing for consumers. High-cost revolving credit (<em>rotativo</em>) accounts for only 2.6% of household debt liabilities.
+                </p>
+            </div>
+
+            <!-- Charts Row for PSJ -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- PSJ Channel Breakdown Chart -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Payment Splitting Structure across Checkout Channels</h3>
+                                <p class="text-xs text-slate-500">Immediate Settlement (À Vista) vs Interest-Free Installments (PSJ)</p>
+                            </div>
+                            <span class="text-xs font-semibold bg-amber-50 text-amber-700 px-2.5 py-1 rounded-md">Q1 2026 Volume Share</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="psjChannelChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
+                        <i class="fa-solid fa-store text-amber-600 mr-1"></i>
+                        <strong>Channel Variance:</strong> E-Commerce (50.1% PSJ) and Physical Chip & PIN (52.8% PSJ) rely heavily on installments, whereas Contactless NFC remains 68.4% immediate due to micro-tickets.
+                    </div>
+                </div>
+
+                <!-- Tenor Tranche Distribution Chart -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Installment Tenor Tranches</h3>
+                                <p class="text-xs text-slate-500">Duration breakdown selected by consumers</p>
+                            </div>
+                            <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md">1T26 Share</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="tenorChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
+                        <i class="fa-solid fa-chart-pie text-blue-600 mr-1"></i>
+                        <strong>Key Takeaway:</strong> Short-to-medium tenors dominate: <strong>97.8% of all installment volume</strong> is structured within 12 monthly payments (62.4% in 2–6x and 35.4% in 7–12x).
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE PSJ INSTALLMENT SIMULATOR -->
+            <div id="simulator" class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-700 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-700 pb-5">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>Interactive Merchant Tool</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold">Parcelado Sem Juros (PSJ) Interactive Checkout Simulator</h3>
+                        <p class="text-xs text-slate-300 mt-1">Simulate how structuring interest-free installment plans impacts consumer monthly cash outlay and merchant conversion.</p>
+                    </div>
+                    <div class="bg-white/10 px-4 py-2 rounded-xl text-xs text-slate-200 font-medium self-start md:self-auto border border-white/10">
+                        <i class="fa-solid fa-shield-halved text-amber-400 mr-1.5"></i> Merchant Subsidized POS Financing
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Control Panel -->
+                    <div class="space-y-4 bg-white/5 p-5 rounded-xl border border-white/10">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Purchase Cart Value (BRL)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2.5 text-slate-400 text-sm font-bold">R$</span>
+                                <input type="number" id="simAmount" value="1200" min="100" max="20000" step="50" oninput="runSimulator()" class="w-full bg-slate-800 border border-slate-600 rounded-lg py-2 pl-10 pr-3 text-white font-bold text-sm focus:outline-none focus:border-amber-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Sales Channel Category</label>
+                            <select id="simChannel" onchange="runSimulator()" class="w-full bg-slate-800 border border-slate-600 rounded-lg py-2 px-3 text-white text-xs font-semibold focus:outline-none focus:border-amber-400">
+                                <option value="ecom">Non-Face-to-Face E-Commerce (50.1% PSJ Avg)</option>
+                                <option value="retail">Physical Retail / Electronics (53.8% PSJ Avg)</option>
+                                <option value="apparel">Apparel & Fashion (71.4% PSJ Avg)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Selected Installment Plan</label>
+                            <input type="range" id="simInstallments" min="1" max="12" value="6" oninput="runSimulator()" class="w-full accent-amber-400">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1 font-semibold">
+                                <span>1x (Immediate)</span>
+                                <span id="simInstallmentVal" class="text-amber-400 font-bold">6 Installments</span>
+                                <span>12x (Max Standard)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Output Screen -->
+                    <div class="md:col-span-2 bg-slate-800/80 p-6 rounded-xl border border-slate-700 flex flex-col justify-between space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-slate-900/80 p-4 rounded-lg border border-slate-700">
+                                <div class="text-xs text-slate-400 font-medium">Monthly Installment</div>
+                                <div id="outMonthly" class="text-2xl font-extrabold text-amber-400 mt-1">R$ 200.00</div>
+                                <div id="outCountLabel" class="text-[10px] text-slate-400 mt-1">Split across 6 months</div>
+                            </div>
+
+                            <div class="bg-slate-900/80 p-4 rounded-lg border border-slate-700">
+                                <div class="text-xs text-slate-400 font-medium">Consumer Interest Rate</div>
+                                <div class="text-2xl font-extrabold text-emerald-400 mt-1">0.00%</div>
+                                <div class="text-[10px] text-emerald-400/80 mt-1">100% Merchant Subsidized</div>
+                            </div>
+
+                            <div class="bg-slate-900/80 p-4 rounded-lg border border-slate-700">
+                                <div class="text-xs text-slate-400 font-medium">Estimated Conversion Lift</div>
+                                <div id="outConversion" class="text-2xl font-extrabold text-teal-300 mt-1">+38.5%</div>
+                                <div class="text-[10px] text-teal-300/80 mt-1">vs Immediate Single Payment</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700/60 text-xs text-slate-300 leading-relaxed space-y-2">
+                            <div class="font-bold text-amber-400 flex items-center">
+                                <i class="fa-solid fa-lightbulb mr-1.5"></i> Strategic Merchant Takeaway:
+                            </div>
+                            <p id="simExplanation">
+                                Offering 6 interest-free installments lowers the immediate payment barrier from R$ 1,200.00 to R$ 200.00 per month, matching the benchmark preference for Brazilian consumers where 97.8% of PSJ transactions are capped under 12 installments.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PIX COMMERCIAL EXPANSION & NEXT-GEN ARCHITECTURE -->
+        <section id="pix" class="space-y-6">
+            <div class="border-l-4 border-teal-500 pl-4">
+                <span class="text-xs font-bold text-teal-600 uppercase tracking-wider">Module 4</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Pix Commercial Expansion & Open Finance Infrastructure</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    The growth of Person-to-Business (P2B) instant transfers, Payment Initiation (ITP), and pre-authorized Pix Automático.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm leading-relaxed text-slate-700 text-sm sm:text-base space-y-3">
+                <p>
+                    <strong>Section Overview:</strong> Launched in November 2020 by BCB, Pix has grown into Brazil's default commercial payment rail. Person-to-Business (P2B) transactions expanded from 5% of total volume at launch to **43.0% in 2025 (~34 billion commercial transactions)**, matching P2P volume share. Driven by Open Finance Payment Initiation (ITP) and the release of pre-authorized recurring debits (*Pix Automático*), Pix offers merchants instant 24/7 liquidity (< 3 seconds) with zero card scheme interchange fees.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Pix Mix Shift Line Chart -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Pix Transaction Mix Shift (2020 – 2025)</h3>
+                                <p class="text-xs text-slate-500">P2P Transfers vs Commercial P2B Retail Expansion (% Share)</p>
+                            </div>
+                            <span class="text-xs font-semibold bg-teal-50 text-teal-700 px-2.5 py-1 rounded-md">38% P2B Gain</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="pixMixChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
+                        <i class="fa-solid fa-arrow-trend-up text-teal-600 mr-1"></i>
+                        <strong>Commercial Surge:</strong> P2B expanded by 38 percentage points in 5 years, converting Pix into a primary retail checkout rail across e-commerce and physical stores.
+                    </div>
+                </div>
+
+                <!-- Next-Gen Features Feature Cards -->
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 rounded-xl shadow-sm border border-slate-700 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs font-semibold text-teal-400 uppercase tracking-wider">Open Finance Innovation</span>
+                                <i class="fa-solid fa-bolt text-teal-400"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">Payment Initiation (ITP) Growth</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                                ITP enables frictionless, biometric single-app Pix checkout within merchant apps without requiring manual copy-pasting (*Copia e Cola*) or app switching.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-700">
+                            <div>
+                                <div class="text-[11px] text-slate-400">2025 Transaction Count</div>
+                                <div class="text-xl font-extrabold text-white">64.5 Million</div>
+                                <div class="text-xs text-teal-400 font-semibold"><i class="fa-solid fa-arrow-up"></i> 8-Fold Growth YoY</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] text-slate-400">2025 Transacted Volume</div>
+                                <div class="text-xl font-extrabold text-white">R$ 15.3 Billion</div>
+                                <div class="text-xs text-teal-400 font-semibold"><i class="fa-solid fa-arrow-up"></i> Nearly 5x YoY</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center shrink-0 font-bold">
+                                <i class="fa-solid fa-repeat"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-base font-bold text-slate-900">Pix Automático (Live June 2025)</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    Enables pre-authorized, automated recurring debits for utility bills, SaaS, streaming, and tuition fees—replacing card-on-file with zero scheme interchange fees.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span><i class="fa-solid fa-shield-halved text-teal-600 mr-1"></i> Autoatendimento MED Fraud Protection</span>
+                            <span class="font-semibold text-slate-700">24/7 Real-Time Settlement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: OUTBOUND SPENDING & CROSS-BORDER ASIAN CORRIDORS -->
+        <section id="crossborder" class="space-y-6">
+            <div class="border-l-4 border-purple-600 pl-4">
+                <span class="text-xs font-bold text-purple-600 uppercase tracking-wider">Module 5</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Outbound Spending & Cross-Border Asian Trade Corridors</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Analysis of international spending patterns by Brazilian consumers across digital platforms, travel, and direct merchant corridors.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm leading-relaxed text-slate-700 text-sm sm:text-base space-y-3">
+                <p>
+                    <strong>Section Overview:</strong> Outbound international spend by Brazilian consumers reached **US$ 5.3 Billion (R$ 27.9 Billion)** in Q1 2026 (+23.2% YoY in BRL terms). While Europe and the United States remain the largest destinations for travel and corporate SaaS, **the Asian cross-border corridor expanded +36.9% YoY to R$ 1.7 Billion**, driven by direct-to-consumer digital marketplaces and consumer electronics manufacturers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Outbound Regional Chart -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Outbound Brazilian Spend Destination Breakdown (Q1 2026)</h3>
+                                <p class="text-xs text-slate-500">Transacted Volume in BRL Billions across global regions</p>
+                            </div>
+                            <span class="text-xs font-semibold bg-purple-50 text-purple-700 px-2.5 py-1 rounded-md">R$ 27.9B Total Outbound</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="outboundSpendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
+                        <i class="fa-solid fa-plane-departure text-purple-600 mr-1"></i>
+                        <strong>Asian Trade Corridor:</strong> Spending directed to Asian merchants reached R$ 1.7 Billion (+36.9% YoY), driven by cross-border digital retail platforms and consumer technology.
+                    </div>
+                </div>
+
+                <!-- Sectoral Growth Metrics -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Top Sectoral YoY Growth Rates</h3>
+                        <p class="text-xs text-slate-500 mb-4">Leading retail & service categories expanding in Q1 2026</p>
+                        
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span class="text-slate-700">Professional Freelancers</span>
+                                    <span class="text-emerald-600 font-bold">+25.1%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span class="text-slate-700">Medical & Health Services</span>
+                                    <span class="text-emerald-600 font-bold">+21.9%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full" style="width: 87%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span class="text-slate-700">Bookstores & Digital Media</span>
+                                    <span class="text-emerald-600 font-bold">+21.4%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span class="text-slate-700">Basic Education Services</span>
+                                    <span class="text-emerald-600 font-bold">+19.3%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full" style="width: 77%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between font-semibold mb-1">
+                                    <span class="text-slate-700">Electronics & Appliances</span>
+                                    <span class="text-emerald-600 font-bold">+13.2%</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full" style="width: 53%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                        <i class="fa-solid fa-basket-shopping text-blue-500 mr-1"></i> Electronics (68.4% PSJ) and Apparel (71.4% PSJ) display highest installment dependence.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: ENTERPRISE ACTION MATRIX -->
+        <section id="strategy" class="space-y-6">
+            <div class="border-l-4 border-slate-900 pl-4">
+                <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">Module 6</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Strategic Action Matrix for Enterprise Expansion</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Operational implementation blueprint for international and Chinese enterprise platforms entering or scaling in Brazil.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm leading-relaxed text-slate-700 text-sm sm:text-base space-y-3">
+                <p>
+                    <strong>Section Overview:</strong> For international enterprise platforms—particularly Chinese digital marketplaces, consumer technology brands, and EV mobility providers—optimizing payment checkout architecture directly drives conversion and authorization rates. Use the filter controls below to view targeted strategic operational vectors.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <button onclick="filterStrategy('all')" class="strat-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white shadow-sm">All Action Vectors</button>
+                    <button onclick="filterStrategy('conversion')" class="strat-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">E-Commerce Conversion</button>
+                    <button onclick="filterStrategy('recurring')" class="strat-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Subscription & Churn</button>
+                    <button onclick="filterStrategy('pos')" class="strat-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Field & Retail POS</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="strat-card strat-conversion bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold mb-4">
+                        <i class="fa-solid fa-sitemap"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">1. Dual-Rail Orchestration</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Integrate dynamic checkout routing presenting localized Credit Card acquiring and instant Pix P2B side-by-side to capture both credit-reliant and cash-preferring shoppers.
+                    </p>
+                    <div class="text-xs font-semibold text-blue-600"><i class="fa-solid fa-circle-check mr-1"></i> Minimizes checkout abandonment</div>
+                </div>
+
+                <div class="strat-card strat-conversion bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold mb-4">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">2. Optimized PSJ Tiering</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Configure 2-to-12 interest-free installment options at checkout. Plans up to 12x represent 97.8% of all installment volume in Brazil.
+                    </p>
+                    <div class="text-xs font-semibold text-amber-600"><i class="fa-solid fa-circle-check mr-1"></i> Increases Average Order Value (AOV)</div>
+                </div>
+
+                <div class="strat-card strat-conversion bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-bold mb-4">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">3. Open Finance ITP Integration</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Replace standard Pix copy-paste strings with Payment Initiation APIs for biometric, single-app approval directly inside the merchant app.
+                    </p>
+                    <div class="text-xs font-semibold text-teal-600"><i class="fa-solid fa-circle-check mr-1"></i> Cuts checkout friction by 50%</div>
+                </div>
+
+                <div class="strat-card strat-recurring bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold mb-4">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">4. Pix Automático Deployment</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Adopt Pix Automático alongside card network tokenization for recurring SaaS, subscriptions, and utility billing without card scheme interchange.
+                    </p>
+                    <div class="text-xs font-semibold text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> Eliminates card expiration churn</div>
+                </div>
+
+                <div class="strat-card strat-pos bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold mb-4">
+                        <i class="fa-solid fa-tablet-screen-button"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">5. SoftPOS Field Terminal Support</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Deploy Tap on Phone apps on enterprise smartphones for logistics fleets, direct sales representatives, and field teams without POS terminal hardware.
+                    </p>
+                    <div class="text-xs font-semibold text-indigo-600"><i class="fa-solid fa-circle-check mr-1"></i> Cuts hardware procurement capex</div>
+                </div>
+
+                <div class="strat-card strat-conversion bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-bold mb-4">
+                        <i class="fa-solid fa-shield-cat"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">6. Network Tokenization & 3DS</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Combine card network tokenization with frictionless 3-D Secure authentication to manage rising credit card default risks (9.1%).
+                    </p>
+                    <div class="text-xs font-semibold text-purple-600"><i class="fa-solid fa-circle-check mr-1"></i> Maximizes bank authorization rates</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: INTERACTIVE PRESENTATION DECK EXPLORER -->
+        <section id="deck" class="space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+                <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Module 7</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Executive Presentation Deck Explorer</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Interactive 10-slide executive presentation outline designed for Chinese enterprise leadership board briefings.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-6">
+                <!-- Navigation Dots / Slide Selector -->
+                <div class="flex items-center justify-between border-b border-slate-200 pb-4 overflow-x-auto custom-scrollbar">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 shrink-0 mr-4">Slide Deck Navigator:</span>
+                    <div class="flex space-x-1.5 shrink-0" id="slideNavButtons">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Active Slide Display Card -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 sm:p-8 rounded-xl shadow-md border border-slate-700 min-h-[280px] flex flex-col justify-between" id="activeSlideCard">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Deck Controls -->
+                <div class="flex justify-between items-center text-xs font-semibold text-slate-600">
+                    <button onclick="prevSlide()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg transition-all text-slate-800 flex items-center">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Previous Slide
+                    </button>
+                    <span id="slideIndicator" class="text-slate-500 font-bold">Slide 1 of 10</span>
+                    <button onclick="nextSlide()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition-all flex items-center">
+                        Next Slide <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: AI LATAM STRATEGY STUDIO & CO-PILOT -->
+        <section id="ai-studio" class="space-y-6">
+            <div class="border-l-4 border-teal-500 pl-4">
+                <span class="text-xs font-bold text-teal-600 uppercase tracking-wider">Module 8</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                    <span>Adyen AI LatAm Strategy Studio</span>
+                    <span class="bg-gradient-to-r from-teal-500 to-indigo-600 text-white text-xs px-2.5 py-1 rounded-full font-semibold">Gemini 3 Flash Powered</span>
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Generate customized merchant pitch decks, analyze revenue leakage, and consult our real-time AI Payment Strategist for Chinese enterprise expansion.
+                </p>
+            </div>
+
+            <!-- AI Studio Cards Container -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Studio Sub-Navigation Tabs -->
+                <div class="flex border-b border-slate-200 bg-slate-50/80 p-2 overflow-x-auto gap-2">
+                    <button id="aiTabBtn1" onclick="switchAiTab('pitch')" class="px-4 py-2.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white shadow-sm flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-sliders text-teal-400"></i> AI Custom Pitch Generator
+                    </button>
+                    <button id="aiTabBtn2" onclick="switchAiTab('chat')" class="px-4 py-2.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-slate-200 flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-robot text-teal-600"></i> Adyen Payment Consultant Q&A
+                    </button>
+                    <button id="aiTabBtn3" onclick="switchAiTab('diag')" class="px-4 py-2.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-slate-200 flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-chart-line text-indigo-600"></i> AI Approval & Fraud Diagnostic
+                    </button>
+                </div>
+
+                <div class="p-6">
+                    <!-- TAB 1: CUSTOM PITCH GENERATOR -->
+                    <div id="aiTabPitch" class="space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Input Form -->
+                            <div class="space-y-4 bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-building-user text-teal-600"></i> Merchant Profile
+                                </h3>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Industry Vertical</label>
+                                    <select id="aiVert" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-teal-500">
+                                        <option value="Cross-Border E-Commerce Marketplace">Cross-Border E-Commerce Marketplace (e.g. Shein/Shopee/AliExpress)</option>
+                                        <option value="Consumer Tech & Smart Hardware">Consumer Electronics & Mobility (e.g. Xiaomi/BYD/Anker)</option>
+                                        <option value="Gaming & SaaS Subscriptions">Gaming, Streaming & SaaS Subscriptions</option>
+                                        <option value="Apparel & Fashion Retail">Apparel, Cosmetics & Fast Fashion</option>
+                                        <option value="Travel & OTA Travel Platforms">Travel, Airline & Lodging</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Monthly GMV Target in Brazil ($USD)</label>
+                                    <select id="aiGmv" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-teal-500">
+                                        <option value="$1M - $5M USD/month">$1M - $5M USD/month (Scaling Tier)</option>
+                                        <option value="$5M - $20M USD/month" selected>$5M - $20M USD/month (Enterprise Tier)</option>
+                                        <option value="$20M+ USD/month">$20M+ USD/month (Mega Merchant)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Entity & Acquiring Setup</label>
+                                    <select id="aiEntity" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-teal-500">
+                                        <option value="Cross-border offshore entity with FX remittance">Cross-Border Offshore (No local CNPJ)</option>
+                                        <option value="Local Brazilian CNPJ with direct acquirer connection" selected>Local CNPJ Entity (Direct Local Acquiring)</option>
+                                        <option value="Hybrid Dual-Rail (Cross-border + Local CNPJ)">Hybrid (Cross-Border + Local CNPJ)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Primary Payment Objective</label>
+                                    <select id="aiGoal" class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-teal-500">
+                                        <option value="Maximize Credit Card Authorization & PSJ Conversion" selected>Maximize Card Approvals & PSJ Conversion</option>
+                                        <option value="Incentivize Pix & Open Finance ITP to Lower Processing Fees">Drive Pix P2B & ITP to Reduce MDR Costs</option>
+                                        <option value="Automate Subscription Billing & Zero Expiration Churn">Automate Subscriptions via Pix Automático</option>
+                                        <option value="Reduce Chargebacks & Prevent AI-Driven Cyber Fraud">Defeat AI Fraud & Eliminate False Positives</option>
+                                    </select>
+                                </div>
+
+                                <button id="aiGenPitchBtn" onclick="generateAiPitch()" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-teal-400"></i> Generate Custom Pitch Deck
+                                </button>
+                            </div>
+
+                            <!-- Generated Pitch Output Display -->
+                            <div class="lg:col-span-2 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 text-white p-6 rounded-xl border border-slate-700 flex flex-col justify-between space-y-4">
+                                <div id="aiPitchOutput" class="space-y-4 min-h-[300px]">
+                                    <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                                        <div>
+                                            <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400">Adyen Smart Executive Assistant</span>
+                                            <h4 class="text-lg font-bold text-white">Customized Enterprise Strategy Outline</h4>
+                                        </div>
+                                        <span class="text-xs bg-white/10 px-3 py-1 rounded-full text-slate-300">Ready for Input</span>
+                                    </div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">
+                                        Configure your merchant's profile on the left and click <strong>"Generate Custom Pitch Deck"</strong>. The AI will analyze current Central Bank (BCB) statistics, Abecs 1T26 performance data, and Adyen local acquiring benchmarks to build a 4-slide tailored executive presentation with exact payment routing recommendations and an audio briefing option.
+                                    </p>
+                                </div>
+
+                                <!-- Audio Player Control Bar -->
+                                <div id="aiAudioBar" class="hidden bg-slate-800/90 p-3 rounded-lg border border-slate-700 flex items-center justify-between gap-3">
+                                    <div class="flex items-center space-x-2 text-xs font-semibold text-teal-300">
+                                        <i class="fa-solid fa-volume-high text-teal-400 animate-pulse"></i>
+                                        <span>AI Voice Audio Briefing (Aoede Voice)</span>
+                                    </div>
+                                    <button id="playAudioBtn" onclick="playAiSpeech()" class="px-3 py-1.5 bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold text-xs rounded-lg transition-all flex items-center gap-1.5">
+                                        <i class="fa-solid fa-play"></i> Play Audio
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: CONSULTANT Q&A CHATBOT -->
+                    <div id="aiTabChat" class="hidden space-y-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Suggested Executive Briefing Questions:</span>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <button onclick="askPreset('What is the IOF tax difference and legal impact for cross-border vs local CNPJ acquiring in Brazil?')" class="bg-white hover:bg-teal-50 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg font-medium transition-all">
+                                    <i class="fa-solid fa-file-invoice-dollar text-teal-600 mr-1"></i> Cross-Border IOF Tax Nuances
+                                </button>
+                                <button onclick="askPreset('How does Pix Automático compare to credit card recurring billing for SaaS in terms of authorization rates and fees?')" class="bg-white hover:bg-teal-50 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg font-medium transition-all">
+                                    <i class="fa-solid fa-rotate-right text-teal-600 mr-1"></i> Pix Automático vs Subscriptions
+                                </button>
+                                <button onclick="askPreset('How can Chinese merchants offer 12x interest-free installments (PSJ) without straining working capital?')" class="bg-white hover:bg-teal-50 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-lg font-medium transition-all">
+                                    <i class="fa-solid fa-calculator text-teal-600 mr-1"></i> Structuring 12x PSJ Working Capital
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat Stream Box -->
+                        <div id="chatStreamBox" class="bg-slate-900 text-slate-100 p-4 rounded-xl border border-slate-800 h-80 overflow-y-auto space-y-3 custom-scrollbar text-xs">
+                            <div class="bg-slate-800/80 p-3 rounded-lg border border-slate-700 max-w-2xl">
+                                <div class="font-bold text-teal-400 mb-1 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-robot"></i> Adyen LatAm AI Payment Strategist
+                                </div>
+                                <p class="text-slate-300">
+                                    Hello! I am Adyen's AI Payment Consultant specializing in the Brazilian market. Ask me anything regarding BCB regulations, Pix P2B adoption, card authorization benchmarks, or merchant acquiring strategies for Chinese multinationals expanding to Brazil.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input Box -->
+                        <div class="flex gap-2">
+                            <input type="text" id="chatInput" placeholder="Ask a strategic question about Brazilian payment acquiring..." onkeydown="if(event.key==='Enter') sendChatMessage()" class="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            <button onclick="sendChatMessage()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-all flex items-center gap-2">
+                                <span>Send</span> <i class="fa-solid fa-paper-plane text-teal-400"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: APPROVAL & FRAUD DIAGNOSTIC -->
+                    <div id="aiTabDiag" class="hidden space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="space-y-4 bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Merchant Current Performance Inputs</h3>
+                                
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Card Authorization Approval Rate (%)</label>
+                                    <input type="number" id="diagApp" value="68" min="30" max="98" class="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-bold text-slate-800">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Chargeback Rate (% of GMV)</label>
+                                    <input type="number" id="diagCb" value="1.8" step="0.1" min="0" max="10" class="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-bold text-slate-800">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pix P2B Share of Total Checkout (%)</label>
+                                    <input type="number" id="diagPix" value="25" min="0" max="90" class="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs font-bold text-slate-800">
+                                </div>
+
+                                <button onclick="runAiDiagnostic()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-chart-pie"></i> Run Revenue Leakage Analysis
+                                </button>
+                            </div>
+
+                            <div class="md:col-span-2 bg-slate-900 text-white p-6 rounded-xl border border-slate-800 flex flex-col justify-between space-y-4">
+                                <div id="diagOutput" class="space-y-3 text-xs text-slate-300">
+                                    <div class="text-sm font-bold text-teal-400 border-b border-slate-800 pb-2">Revenue Recovery & Optimization Report</div>
+                                    <p>Enter your merchant's current approval, chargeback, and Pix metrics on the left to calculate revenue leakage caused by false positives and rigid legacy risk rules.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+            <div>
+                <p class="text-sm font-bold text-slate-200">Brazilian Payments Market Strategic Briefing & Infographic</p>
+                <p class="text-xs text-slate-500 mt-1">Data synthesized from Central Bank of Brazil (BCB), Abecs, and IBGE macroeconomic reports.</p>
+            </div>
+            <div class="text-xs text-slate-500">
+                Single-Page Application Interactive Dashboard &bull; Q1 2026 Dataset
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic & Chart Configs -->
+    <script>
+        // Register Chart.js DataLabels plugin
+        Chart.register(ChartDataLabels);
+
+        // Helper label wrapping function for chart readability (16 char max)
+        const wrapLabel = (str, maxLen = 16) => {
+            if (typeof str !== 'string') return str;
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).trim().length <= maxLen) {
+                    currentLine = (currentLine + ' ' + word).trim();
+                } else {
+                    if (currentLine) lines.push(currentLine);
+                    currentLine = word;
+                }
+            });
+            if (currentLine) lines.push(currentLine);
+            return lines;
+        };
+
+        // Shared Tooltip Callback Logic
+        const globalTooltipConfig = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            return Array.isArray(label) ? label.join(' ') : label;
+                        }
+                    }
+                }
+            }
+        };
+
+        // SECTION 1: MACRO INTERACTIVE CHART
+        let macroChartInstance = null;
+        const macroVolData = {
+            labels: [
+                wrapLabel('Credit Cards (1T26)'),
+                wrapLabel('Debit Cards (1T26)'),
+                wrapLabel('Prepaid Cards (1T26)'),
+                wrapLabel('Pix Monthly Run-Rate')
+            ],
+            datasets: [{
+                label: 'Transacted Volume (BRL Billions)',
+                data: [810.2, 236.0, 94.5, 3000.0],
+                backgroundColor: ['#2563eb', '#0284c7', '#38bdf8', '#0d9488'],
+                borderRadius: 6
+            }]
+        };
+
+        const macroTicketData = {
+            labels: [
+                wrapLabel('Credit Cards (1T26)'),
+                wrapLabel('Debit Cards (1T26)'),
+                wrapLabel('Prepaid Cards (1T26)'),
+                wrapLabel('Pix Retail P2B (Est)')
+            ],
+            datasets: [{
+                label: 'Average Ticket Size (BRL)',
+                data: [148.75, 58.91, 41.31, 65.00],
+                backgroundColor: ['#2563eb', '#0284c7', '#f59e0b', '#0d9488'],
+                borderRadius: 6
+            }]
+        };
+
+        function renderMacroChart(dataObj, maxVal, unitStr) {
+            const ctx = document.getElementById('macroInteractiveChart').getContext('2d');
+            if (macroChartInstance) macroChartInstance.destroy();
+
+            macroChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: dataObj,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...globalTooltipConfig.plugins,
+                        legend: { display: false },
+                        datalabels: {
+                            anchor: 'end',
+                            align: 'top',
+                            color: '#0f172a',
+                            font: { weight: 'bold', size: 11 },
+                            formatter: function(value) {
+                                return unitStr === 'R$ ' ? 'R$ ' + value.toFixed(2) : 'R$ ' + value.toLocaleString('en-US', { minimumFractionDigits: 1 }) + 'B';
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: maxVal,
+                            title: { display: true, text: unitStr === 'R$ ' ? 'BRL Per Purchase' : 'BRL Billions' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateMacroChart(mode) {
+            const btnVol = document.getElementById('btnVol');
+            const btnTicket = document.getElementById('btnTicket');
+
+            if (mode === 'vol') {
+                btnVol.className = "px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm transition-all font-semibold";
+                btnTicket.className = "px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition-all font-semibold";
+                renderMacroChart(macroVolData, 3500, 'BRL B');
+            } else {
+                btnTicket.className = "px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm transition-all font-semibold";
+                btnVol.className = "px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition-all font-semibold";
+                renderMacroChart(macroTicketData, 180, 'R$ ');
+            }
+        }
+
+        // Initialize Macro Chart
+        renderMacroChart(macroVolData, 3500, 'BRL B');
+
+        // NEW: 24-MONTH AGGREGATED MARKET SHARE STACKED BAR CHART LOGIC
+        const ctxAgg24 = document.getElementById('aggregated24mChart').getContext('2d');
+        new Chart(ctxAgg24, {
+            type: 'bar',
+            data: {
+                labels: ['1T24', '2T24', '3T24', '4T24', '1T25', '2T25', '3T25', '4T25', '1T26'],
+                datasets: [
+                    {
+                        label: 'Credit Cards',
+                        data: [56.9, 56.0, 55.0, 52.8, 51.6, 50.1, 48.6, 48.2, 46.0],
+                        backgroundColor: '#2563eb',
+                        borderRadius: 2
+                    },
+                    {
+                        label: 'Debit Cards',
+                        data: [20.4, 19.3, 18.6, 18.7, 16.5, 16.0, 15.3, 14.8, 13.4],
+                        backgroundColor: '#0284c7',
+                        borderRadius: 2
+                    },
+                    {
+                        label: 'Prepaid Cards',
+                        data: [7.5, 7.3, 7.1, 7.2, 6.7, 6.4, 6.2, 6.0, 5.4],
+                        backgroundColor: '#38bdf8',
+                        borderRadius: 2
+                    },
+                    {
+                        label: 'Pix P2B (Commercial Pix Only)',
+                        data: [15.2, 17.4, 19.3, 21.3, 25.2, 27.5, 29.9, 31.0, 35.2],
+                        backgroundColor: '#0d9488',
+                        borderRadius: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...globalTooltipConfig.plugins,
+                    legend: { 
+                        position: 'top',
+                        labels: {
+                            font: { size: 11, weight: 'bold' },
+                            usePointStyle: true,
+                            boxWidth: 8
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.raw.toFixed(1) + '%';
+                            }
+                        }
+                    },
+                    datalabels: {
+                        color: '#ffffff',
+                        font: { weight: 'bold', size: 10 },
+                        formatter: function(value) {
+                            return value >= 6.0 ? value.toFixed(1) + '%' : '';
+                        }
+                    }
+                },
+                scales: {
+                    x: { stacked: true },
+                    y: { 
+                        stacked: true, 
+                        max: 100, 
+                        title: { display: true, text: '% Share of Aggregated Commercial Volume' } 
+                    }
+                }
+            }
+        });
+
+        // SECTION 2: SPECIALIZED SEGMENTS CHART
+        const ctxSpecialized = document.getElementById('specializedSegmentsChart').getContext('2d');
+        new Chart(ctxSpecialized, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('Contactless Payments (NFC)'),
+                    wrapLabel('Remote E-Commerce'),
+                    wrapLabel('Recurring Card Payments'),
+                    wrapLabel('Tap on Phone (SoftPOS)')
+                ],
+                datasets: [
+                    {
+                        label: '1T25 Volume (BRL B)',
+                        data: [423.0, 261.33, 30.70, 12.64],
+                        backgroundColor: '#94a3b8',
+                        borderRadius: 4
+                    },
+                    {
+                        label: '1T26 Volume (BRL B)',
+                        data: [504.8, 310.50, 41.75, 27.13],
+                        backgroundColor: '#2563eb',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...globalTooltipConfig.plugins,
+                    legend: { position: 'top' },
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'top',
+                        font: { weight: 'bold', size: 9 },
+                        formatter: function(value) {
+                            return 'R$ ' + value.toFixed(1) + 'B';
+                        }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 580 }
+                }
+            }
+        });
+
+        // SECTION 2: NFC ADOPTION CHART
+        const ctxNfc = document.getElementById('nfcAdoptionChart').getContext('2d');
+        new Chart(ctxNfc, {
+            type: 'line',
+            data: {
+                labels: ['Mar 2021', 'Mar 2024', 'Mar 2025', 'Mar 2026'],
+                datasets: [{
+                    label: 'In-Person Contactless Share (%)',
+                    data: [8.0, 57.8, 69.6, 74.8],
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#10b981'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...globalTooltipConfig.plugins,
+                    legend: { display: false },
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'top',
+                        color: '#047857',
+                        font: { weight: 'bold', size: 11 },
+                        formatter: function(value) {
+                            return value.toFixed(1) + '%';
+                        }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 90, title: { display: true, text: '% Share' } }
+                }
+            }
+        });
+
+
+        // SECTION 3: PSJ CHANNEL CHART
+        const ctxPsjChannel = document.getElementById('psjChannelChart').getContext('2d');
+        new Chart(ctxPsjChannel, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('In-Person Physical Chip & PIN'),
+                    wrapLabel('Non-Face-to-Face E-Commerce'),
+                    wrapLabel('In-Person Contactless NFC'),
+                    wrapLabel('Total Credit Card Ecosystem')
+                ],
+                datasets: [
+                    {
+                        label: 'Immediate Settlement (À Vista %)',
+                        data: [47.2, 49.9, 68.4, 56.5],
+                        backgroundColor: '#0284c7'
+                    },
+                    {
+                        label: 'Interest-Free Installments (PSJ %)',
+                        data: [52.8, 50.1, 31.6, 43.2],
+                        backgroundColor: '#f59e0b'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...globalTooltipConfig.plugins,
+                    legend: { position: 'top' },
+                    datalabels: {
+                        color: '#ffffff',
+                        font: { weight: 'bold', size: 11 },
+                        formatter: function(value) {
+                            return value.toFixed(1) + '%';
+                        }
+                    }
+                },
+                scales: {
+                    x: { stacked: true },
+                    y: { stacked: true, max: 100 }
+                }
+            }
+        });
+
+        // SECTION 3: TENOR CHART
+        const ctxTenor = document.getElementById('tenorChart').getContext('2d');
+        new Chart(ctxTenor, {
+            type: 'pie',
+            data: {
+                labels: [
+                    wrapLabel('2 to 6 Installments'),
+                    wrapLabel('7 to 12 Installments'),
+                    wrapLabel('Above 12 Installments')
+                ],
+                datasets: [{
+                    data: [62.4, 35.4, 2.2],
+                    backgroundColor: ['#2563eb', '#0d9488', '#f43f5e']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...globalTooltipConfig.plugins,
+                    legend: { position: 'bottom' },
+                    datalabels: {
+                        color: '#ffffff',
+                        font: { weight: 'bold', size: 11 },
+                        formatter: function(value) {
+                            return value.toFixed(1) + '%';
+                        }
+                    }
+                }
+            }
+        });
+
+        // PSJ SIMULATOR JAVASCRIPT LOGIC
+        function runSimulator() {
+            const amt = parseFloat(document.getElementById('simAmount').value) || 0;
+            const inst = parseInt(document.getElementById('simInstallments').value) || 1;
+            const channel = document.getElementById('simChannel').value;
+
+            document.getElementById('simInstallmentVal').innerText = inst === 1 ? '1x (Immediate)' : inst + ' Installments';
+
+            const monthly = amt / inst;
+            document.getElementById('outMonthly').innerText = 'R$ ' + monthly.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('outCountLabel').innerText = inst === 1 ? 'Single upfront charge' : 'Split across ' + inst + ' months';
+
+            let convLift = 0;
+            if (inst > 1 && inst <= 6) convLift = 25.0 + (inst * 2.5);
+            else if (inst > 6) convLift = 40.0 + ((inst - 6) * 1.5);
+
+            document.getElementById('outConversion').innerText = inst === 1 ? '0.0%' : '+' + convLift.toFixed(1) + '%';
+
+            let explanation = '';
+            if (inst === 1) {
+                explanation = `Requiring a single immediate payment of R$ ${amt.toFixed(2)} limits conversion to cash/debit-preferring shoppers, ignoring the 43.2% of Brazilian credit card volume processed via interest-free installments.`;
+            } else {
+                explanation = `Offering ${inst} interest-free installments lowers the immediate payment barrier from R$ ${amt.toFixed(2)} to R$ ${monthly.toFixed(2)} per month. In the ${channel === 'apparel' ? 'Apparel' : channel === 'retail' ? 'Electronics' : 'E-Commerce'} sector, where PSJ represents over 50% of card spend, this directly maximizes cart checkout conversion.`;
+            }
+            document.getElementById('simExplanation').innerText = explanation;
+        }
+
+        runSimulator();
+
+
+        // SECTION 4: PIX MIX SHIFT CHART
+        const ctxPixMix = document.getElementById('pixMixChart').getContext('2d');
+        new Chart(ctxPixMix, {
+            type: 'line',
+            data: {
+                labels: ['Nov 2020 (Launch)', '1Q 2021', 'Sep 2023', 'Full-Year 2025'],
+                datasets: [
+                    {
+                        label: 'P2P Transfer Share (%)',
+                        data: [85.0, 79.0, 56.0, 43.0],
+                        borderColor: '#64748b',
+                        backgroundColor: '#64748b',
+                        tension: 0.2,
+                        pointRadius: 5
+                    },
+                    {
+                        label: 'P2B Commercial Share (%)',
+                        data: [5.0, 10.0, 34.0, 43.0],
+                        borderColor: '#0d9488',
+                        backgroundColor: '#0d9488',
+                        tension: 0.2,
+                        pointRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...globalTooltipConfig.plugins,
+                    legend: { position: 'top' },
+                    datalabels: {
+                        anchor: 'end',
+                        align: function(ctx) { return ctx.datasetIndex === 0 ? 'top' : 'bottom'; },
+                        font: { weight: 'bold', size: 11 },
+                        formatter: function(value) { return value.toFixed(0) + '%'; }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                }
+            }
+        });
+
+
+        // SECTION 5: OUTBOUND SPEND CHART
+        const ctxOutbound = document.getElementById('outboundSpendChart').getContext('2d');
+        new Chart(ctxOutbound, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('Europe'),
+                    wrapLabel('United States'),
+                    wrapLabel('Americas (ex-USA)'),
+                    wrapLabel('Asia Corridor'),
+                    wrapLabel('Oceania')
+                ],
+                datasets: [{
+                    label: 'Outbound Spend (BRL Billions)',
+                    data: [11.7, 9.7, 2.9, 1.7, 1.5],
+                    backgroundColor: ['#2563eb', '#3b82f6', '#60a5fa', '#9333ea', '#c084fc'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...globalTooltipConfig.plugins,
+                    legend: { display: false },
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'top',
+                        color: '#0f172a',
+                        font: { weight: 'bold', size: 10 },
+                        formatter: function(value, ctx) {
+                            const sum = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = ((value / sum) * 100).toFixed(1) + '%';
+                            return 'R$ ' + value.toFixed(1) + 'B (' + percentage + ')';
+                        }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 14 }
+                }
+            }
+        });
+
+
+        // STRATEGY MATRIX FILTERING LOGIC
+        function filterStrategy(type) {
+            const btns = document.querySelectorAll('.strat-btn');
+            btns.forEach(b => {
+                b.className = "strat-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all";
+            });
+            event.target.className = "strat-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white shadow-sm transition-all";
+
+            const cards = document.querySelectorAll('.strat-card');
+            cards.forEach(c => {
+                if (type === 'all') {
+                    c.style.display = 'block';
+                } else if (c.classList.contains('strat-' + type)) {
+                    c.style.display = 'block';
+                } else {
+                    c.style.display = 'none';
+                }
+            });
+        }
+
+
+        // SECTION 7: INTERACTIVE PRESENTATION DECK EXPLORER DATA & LOGIC
+        const slideDeck = [
+            {
+                num: 1,
+                title: "Slide 1: Executive Briefing & Macro Sizing",
+                subtitle: "The R$ 35T+ Pix and R$ 1.1T Q1 2026 Dual-Rail Opportunity",
+                content: "Brazil represents one of the world's most advanced digital payment markets. Pix processed over R$ 35 Trillion in FY25 across 80B transactions, while card rails processed R$ 1.10 Trillion in Q1 2026. Together they form an essential dual-rail architecture.",
+                takeaway: "Core Takeaway: Unifying local card acquiring with instant Pix payment routing is mandatory for enterprise conversion."
+            },
+            {
+                num: 2,
+                title: "Slide 2: Payment Card Trajectory & Modal Divergence",
+                subtitle: "Credit Resilience (+12.8%) vs Debit Deceleration (+2.4%)",
+                content: "Credit cards captured R$ 810.2B in Q1 2026 (+12.8% YoY) with an average ticket of R$ 148.75. Debit cards compressed to +2.4% growth (R$ 236.0B) as consumers substituted everyday debit card payments with Pix.",
+                takeaway: "Core Takeaway: Credit cards operate as consumer financing mechanisms, while debit faces direct transactional substitution from Pix."
+            },
+            {
+                num: 3,
+                title: "Slide 3: High-Growth Specialized Card Vectors",
+                subtitle: "NFC Contactless, E-Commerce, Recurring Billing, and SoftPOS Surge",
+                content: "Contactless NFC reached 74.8% of physical card transactions (R$ 504.8B). SoftPOS (Tap on Phone) surged +114.6% YoY to R$ 27.13B (+1,188.8% over 2 years). Recurring subscription card billing rose +36.0% YoY to R$ 41.75B.",
+                takeaway: "Core Takeaway: Modern terminal-less acquiring (SoftPOS) and automated tokenization dominate growth segments."
+            },
+            {
+                num: 4,
+                title: "Slide 4: Consumer Financing & Interest-Free Installments (PSJ)",
+                subtitle: "Understanding Merchant-Subsidized Parcelado Sem Juros",
+                content: "Interest-free installments (PSJ) represent 43.2% (R$ 390.5B) of all credit card spending and 50.1% of e-commerce credit spend. 74.7% of all credit card debt balances extended in Brazil carry zero interest.",
+                takeaway: "Core Takeaway: Offering 2x to 12x PSJ installment plans is critical for high-ticket retail conversion in Brazil."
+            },
+            {
+                num: 5,
+                title: "Slide 5: Outbound Spending & Cross-Border Asian Corridors",
+                subtitle: "Brazilians Spent R$ 27.9B (US$ 5.3B) Abroad in Q1 2026",
+                content: "Outbound consumer spend expanded 23.2% YoY in local currency. The Asian trade corridor grew +36.9% YoY to R$ 1.7 Billion, driven by direct cross-border e-commerce platforms and electronics manufacturers.",
+                takeaway: "Core Takeaway: Asian e-commerce marketplaces have strong momentum among Brazilian consumers."
+            },
+            {
+                num: 6,
+                title: "Slide 6: Pix Commercial Shift (P2B Scaling to 43% Share)",
+                subtitle: "From Peer-to-Peer Transfer to Central Retail Rail",
+                content: "Pix P2B commercial transactions expanded from 5% at launch in 2020 to 43% of total Pix volume in 2025 (~34 billion operations), now matching P2P transaction share.",
+                takeaway: "Core Takeaway: Pix is no longer just a P2P transfer tool—it is a dominant commercial retail rail."
+            },
+            {
+                num: 7,
+                title: "Slide 7: Next-Generation Pix: Open Finance ITP & Pix Automático",
+                subtitle: "Removing Friction & Automating Recurring Billing",
+                content: "Open Finance Payment Initiation (ITP) grew 8-fold in 2025 to 64.5 million transactions (R$ 15.3B). Pix Automático provides pre-authorized recurring debits for SaaS and utility bills without card scheme interchange fees.",
+                takeaway: "Core Takeaway: Advanced Pix APIs reduce checkout drop-off and eliminate card expiration churn."
+            },
+            {
+                num: 8,
+                title: "Slide 8: Market Synthesis: Coexistence of Cards and Pix",
+                subtitle: "Complementary Functions Across the Consumer Spend Lifecycle",
+                content: "Pix provides real-time liquidity, low MDR costs, and immediate settlement. Credit cards provide working capital extension, consumer credit line financing, and installment flexibility.",
+                takeaway: "Core Takeaway: Successful enterprise platforms do not choose between rails—they orchestrate both."
+            },
+            {
+                num: 9,
+                title: "Slide 9: Strategic Implementation Blueprint for Enterprise Platforms",
+                subtitle: "Actionable Operational Vectors for Chinese Multinationals",
+                content: "1. Dual-Rail Checkout Orchestration; 2. Localized PSJ Installment Tiering (2-12x); 3. Open Finance ITP Integration; 4. Pix Automático for subscriptions; 5. SoftPOS for field operations.",
+                takeaway: "Core Takeaway: Localizing payment acquiring directly increases authorization rates and bottom-line margins."
+            },
+            {
+                num: 10,
+                title: "Slide 10: Executive Recommendations & Next Steps",
+                subtitle: "Unifying Local Acquiring with Real-Time Settlement",
+                content: "Treat payments as a core growth engine in Brazil. Partner with licensed local payment institutions to access direct BCB Pix rails, enable network tokenization, and optimize PSJ merchant financing.",
+                takeaway: "Core Takeaway: Executing local payment orchestration unlocks Latin America's largest digital economy."
+            }
+        ];
+
+        let currentSlideIdx = 0;
+
+        function renderDeckNav() {
+            const navContainer = document.getElementById('slideNavButtons');
+            navContainer.innerHTML = '';
+            slideDeck.forEach((s, idx) => {
+                const btn = document.createElement('button');
+                btn.onclick = () => goToSlide(idx);
+                btn.className = idx === currentSlideIdx 
+                    ? "w-7 h-7 rounded-full bg-teal-400 text-slate-900 font-bold text-xs flex items-center justify-center transition-all shadow-sm"
+                    : "w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center justify-center transition-all";
+                btn.innerText = s.num;
+                navContainer.appendChild(btn);
+            });
+        }
+
+        function renderSlideCard() {
+            const s = slideDeck[currentSlideIdx];
+            const card = document.getElementById('activeSlideCard');
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-400"><i class="fa-solid fa-file-powerpoint mr-1"></i> ${s.title}</span>
+                        <span class="text-xs bg-white/10 px-2.5 py-1 rounded-md text-slate-300 font-semibold">Slide ${s.num} / 10</span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2">${s.subtitle}</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${s.content}</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-700 flex items-center justify-between text-xs text-teal-300 font-semibold">
+                    <span><i class="fa-solid fa-circle-check mr-1.5"></i> ${s.takeaway}</span>
+                </div>
+            `;
+            document.getElementById('slideIndicator').innerText = `Slide ${s.num} of 10`;
+            renderDeckNav();
+        }
+
+        function goToSlide(idx) {
+            currentSlideIdx = idx;
+            renderSlideCard();
+        }
+
+        function nextSlide() {
+            if (currentSlideIdx < slideDeck.length - 1) {
+                currentSlideIdx++;
+                renderSlideCard();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlideIdx > 0) {
+                currentSlideIdx--;
+                renderSlideCard();
+            }
+        }
+
+        // Initialize Slide Deck Explorer
+        renderSlideCard();
+
+        // GEMINI API INTEGRATION & AI LATAM STUDIO LOGIC
+        let currentAudioUrl = null;
+        let currentAudioObj = null;
+
+        async function callGeminiAPI(userQuery, systemPrompt = "", useSearch = false, responseSchema = null) {
+            const apiKey = ""; // Platform automatically injects API key at runtime
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+            };
+
+            if (systemPrompt) {
+                payload.systemInstruction = { parts: [{ text: systemPrompt }] };
+            }
+
+            if (useSearch) {
+                payload.tools = [{ "google_search": {} }];
+            }
+
+            if (responseSchema) {
+                payload.generationConfig = {
+                    responseMimeType: "application/json",
+                    responseSchema: responseSchema
+                };
+            }
+
+            let delay = 1000;
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const res = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                    const data = await res.json();
+                    return data;
+                } catch (err) {
+                    if (attempt === 2) throw err;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        function switchAiTab(tabName) {
+            document.getElementById('aiTabPitch').classList.add('hidden');
+            document.getElementById('aiTabChat').classList.add('hidden');
+            document.getElementById('aiTabDiag').classList.add('hidden');
+
+            document.getElementById('aiTabBtn1').className = "px-4 py-2.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-slate-200 flex items-center gap-2 shrink-0";
+            document.getElementById('aiTabBtn2').className = "px-4 py-2.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-slate-200 flex items-center gap-2 shrink-0";
+            document.getElementById('aiTabBtn3').className = "px-4 py-2.5 rounded-lg text-xs font-bold transition-all text-slate-600 hover:bg-slate-200 flex items-center gap-2 shrink-0";
+
+            if (tabName === 'pitch') {
+                document.getElementById('aiTabPitch').classList.remove('hidden');
+                document.getElementById('aiTabBtn1').className = "px-4 py-2.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white shadow-sm flex items-center gap-2 shrink-0";
+            } else if (tabName === 'chat') {
+                document.getElementById('aiTabChat').classList.remove('hidden');
+                document.getElementById('aiTabBtn2').className = "px-4 py-2.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white shadow-sm flex items-center gap-2 shrink-0";
+            } else if (tabName === 'diag') {
+                document.getElementById('aiTabDiag').classList.remove('hidden');
+                document.getElementById('aiTabBtn3').className = "px-4 py-2.5 rounded-lg text-xs font-bold transition-all bg-slate-900 text-white shadow-sm flex items-center gap-2 shrink-0";
+            }
+        }
+
+        async function generateAiPitch() {
+            const vert = document.getElementById('aiVert').value;
+            const gmv = document.getElementById('aiGmv').value;
+            const entity = document.getElementById('aiEntity').value;
+            const goal = document.getElementById('aiGoal').value;
+
+            const btn = document.getElementById('aiGenPitchBtn');
+            const output = document.getElementById('aiPitchOutput');
+            const audioBar = document.getElementById('aiAudioBar');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating Pitch Deck...`;
+            audioBar.classList.add('hidden');
+
+            output.innerHTML = `
+                <div class="flex flex-col items-center justify-center py-12 space-y-3 text-teal-300">
+                    <i class="fa-solid fa-circle-notch fa-spin text-3xl"></i>
+                    <p class="text-xs font-bold">Synthesizing Central Bank Data & Adyen Acquiring Rules for ${vert}...</p>
+                </div>
+            `;
+
+            const sysPrompt = "You are a world-class Payments Strategy Director at Adyen Brazil preparing an executive pitch deck for Chinese enterprise executives entering or expanding in Brazil. Generate a JSON response matching the requested schema.";
+
+            const userPrompt = `Create a tailored 4-slide executive presentation outline for a Chinese ${vert} generating ${gmv} operating under ${entity} with the primary goal to ${goal}. Use official statistics: Pix FY25 >R$ 35T (80B ops, 43% P2B share), Cards Q1 2026 R$ 1.10T (Credit +12.8% YoY, Debit +2.4%), Contactless NFC 74.8% share, PSJ interest-free installments 43.2% of credit card spend (97.8% under 12x), Open Finance ITP 64.5M ops, and Pix Automático live June 2025.`;
+
+            const schema = {
+                type: "OBJECT",
+                properties: {
+                    executiveSummary: { type: "STRING" },
+                    speechNarrative: { type: "STRING" },
+                    slides: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                slideNumber: { type: "INTEGER" },
+                                title: { type: "STRING" },
+                                keyTakeaway: { type: "STRING" },
+                                adyenRecommendation: { type: "STRING" }
+                            },
+                            required: ["slideNumber", "title", "keyTakeaway", "adyenRecommendation"]
+                        }
+                    }
+                },
+                required: ["executiveSummary", "speechNarrative", "slides"]
+            };
+
+            try {
+                const res = await callGeminiAPI(userPrompt, sysPrompt, false, schema);
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-teal-400"></i> Generate Custom Pitch Deck`;
+
+                const partText = res.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!partText) throw new Error("No response from AI model");
+
+                const parsed = JSON.parse(partText);
+
+                let html = `
+                    <div class="border-b border-slate-700 pb-3">
+                        <div class="text-[10px] font-bold text-teal-400 uppercase tracking-wider mb-1">Tailored Executive Pitch Briefing</div>
+                        <h4 class="text-lg font-bold text-white">${vert} Expansion Strategy</h4>
+                        <p class="text-xs text-slate-300 mt-1">${parsed.executiveSummary}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                `;
+
+                parsed.slides.forEach(s => {
+                    html += `
+                        <div class="bg-slate-800/80 p-3.5 rounded-lg border border-slate-700/80">
+                            <div class="flex justify-between text-[10px] font-bold text-teal-400 mb-1">
+                                <span>SLIDE ${s.slideNumber}</span>
+                                <i class="fa-solid fa-file-powerpoint"></i>
+                            </div>
+                            <h5 class="font-bold text-xs text-white mb-1.5">${s.title}</h5>
+                            <p class="text-[11px] text-slate-300 leading-snug mb-2"><strong>Core Data:</strong> ${s.keyTakeaway}</p>
+                            <div class="text-[10px] font-semibold text-teal-300 bg-teal-950/60 p-1.5 rounded border border-teal-500/20">
+                                <strong>Adyen Solution:</strong> ${s.adyenRecommendation}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                output.innerHTML = html;
+
+                // Prepare audio speech in background
+                fetchPitchAudio(parsed.speechNarrative);
+
+            } catch (err) {
+                console.error(err);
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-teal-400"></i> Generate Custom Pitch Deck`;
+                output.innerHTML = `<div class="text-rose-400 text-xs p-4 bg-rose-950/40 border border-rose-800/50 rounded-lg">Unable to generate AI pitch deck at this moment. Please check network connection and try again.</div>`;
+            }
+        }
+
+        async function fetchPitchAudio(speechText) {
+            const audioBar = document.getElementById('aiAudioBar');
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                
+                const payload = {
+                    contents: [{
+                        parts: [{ text: `Speak in a polished, confident executive tone as an Adyen LatAm payment director: ${speechText.substring(0, 300)}` }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: { prebuiltVoiceConfig: { voiceName: "Aoede" } }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType) {
+                    const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)?.[1] || "24000", 10);
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    
+                    if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+                    currentAudioUrl = URL.createObjectURL(wavBlob);
+                    audioBar.classList.remove('hidden');
+                }
+            } catch (e) {
+                console.debug("TTS audio optional generation omitted", e);
+            }
+        }
+
+        function playAiSpeech() {
+            if (!currentAudioUrl) return;
+            if (currentAudioObj) currentAudioObj.pause();
+            currentAudioObj = new Audio(currentAudioUrl);
+            currentAudioObj.play();
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcm16, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+            const view = new DataView(buffer);
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(view, 36, 'data');
+            view.setUint32(40, pcm16.length * 2, true);
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(44 + i * 2, pcm16[i], true);
+            }
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const q = input.value.trim();
+            if (!q) return;
+
+            input.value = '';
+            const box = document.getElementById('chatStreamBox');
+
+            box.innerHTML += `
+                <div class="bg-slate-800 p-3 rounded-lg border border-slate-700 max-w-xl ml-auto text-right">
+                    <div class="font-bold text-slate-300 mb-0.5">Executive Query</div>
+                    <p class="text-white">${q}</p>
+                </div>
+            `;
+            box.scrollTop = box.scrollHeight;
+
+            const loadingId = 'loading_' + Date.now();
+            box.innerHTML += `
+                <div id="${loadingId}" class="bg-slate-800/80 p-3 rounded-lg border border-slate-700 max-w-2xl text-teal-300 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                    <span>Analyzing Brazilian Central Bank rules & Adyen benchmarks...</span>
+                </div>
+            `;
+            box.scrollTop = box.scrollHeight;
+
+            const sysPrompt = "Act as Adyen Brazil's Lead Payments Strategist. Provide concise, expert, data-driven answers grounded in Brazilian Central Bank (BCB) rules, Abecs credit/debit card stats, Pix P2B mechanics, and Adyen local acquiring best practices for enterprise merchants.";
+
+            try {
+                const res = await callGeminiAPI(q, sysPrompt, true);
+                const loadEl = document.getElementById(loadingId);
+                
+                const candidate = res?.candidates?.[0];
+                const replyText = candidate?.content?.parts?.[0]?.text || "I apologize, but I could not generate a response. Please rephrase your question.";
+
+                let citations = "";
+                const attributions = candidate?.groundingMetadata?.groundingAttributions;
+                if (attributions && attributions.length > 0) {
+                    citations = '<div class="mt-2 pt-2 border-t border-slate-700 text-[10px] text-slate-400"><strong>Sources:</strong> ';
+                    attributions.forEach((attr, i) => {
+                        if (attr.web?.uri && attr.web?.title) {
+                            citations += `<a href="${attr.web.uri}" target="_blank" class="text-teal-400 hover:underline mr-2">[${i+1}] ${attr.web.title}</a>`;
+                        }
+                    });
+                    citations += '</div>';
+                }
+
+                if (loadEl) {
+                    loadEl.id = '';
+                    loadEl.className = "bg-slate-800/80 p-3 rounded-lg border border-slate-700 max-w-2xl";
+                    loadEl.innerHTML = `
+                        <div class="font-bold text-teal-400 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-robot"></i> Adyen LatAm AI Payment Strategist
+                        </div>
+                        <p class="text-slate-200 leading-relaxed">${replyText.replace(/\n/g, '<br>')}</p>
+                        ${citations}
+                    `;
+                }
+            } catch (err) {
+                console.error(err);
+                const loadEl = document.getElementById(loadingId);
+                if (loadEl) {
+                    loadEl.innerHTML = `<span class="text-rose-400">Error retrieving AI response. Please try again.</span>`;
+                }
+            }
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function askPreset(qText) {
+            switchAiTab('chat');
+            document.getElementById('chatInput').value = qText;
+            sendChatMessage();
+        }
+
+        async function runAiDiagnostic() {
+            const app = parseFloat(document.getElementById('diagApp').value) || 0;
+            const cb = parseFloat(document.getElementById('diagCb').value) || 0;
+            const pix = parseFloat(document.getElementById('diagPix').value) || 0;
+            const out = document.getElementById('diagOutput');
+
+            out.innerHTML = `
+                <div class="flex items-center justify-center py-8 text-teal-300 gap-2">
+                    <i class="fa-solid fa-circle-notch fa-spin text-2xl"></i>
+                    <span>Simulating Revenue Leakage Diagnostic...</span>
+                </div>
+            `;
+
+            const prompt = `Perform a payment authorization and fraud diagnostic for an enterprise merchant in Brazil with: Card Authorization Rate: ${app}%, Chargeback Rate: ${cb}%, Pix Share: ${pix}%. Compare against Adyen Brazil benchmarks (Benchmark Approval: 88-92%, Target Chargeback: <0.8%). Identify lost revenue from false positives, risk of chargebacks, and provide a 3-step action plan utilizing Adyen Tokenization, Dynamic 3DS 2.0, and Open Finance ITP.`;
+
+            const sysPrompt = "Act as Adyen's Senior Optimization Analyst. Provide a clear diagnostic breakdown with estimated revenue recovery percentages and actionable technical solutions.";
+
+            try {
+                const res = await callGeminiAPI(prompt, sysPrompt, false);
+                const text = res?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (text) {
+                    out.innerHTML = `
+                        <div class="text-sm font-bold text-teal-400 border-b border-slate-800 pb-2 flex items-center justify-between">
+                            <span>Adyen AI Revenue Diagnostic</span>
+                            <span class="text-xs bg-teal-950 text-teal-300 px-2 py-0.5 rounded border border-teal-800">Customized Optimization</span>
+                        </div>
+                        <div class="text-slate-200 leading-relaxed space-y-2 mt-2">
+                            ${text.replace(/\n/g, '<br>')}
+                        </div>
+                    `;
+                } else {
+                    throw new Error("No diagnostic output");
+                }
+            } catch (err) {
+                out.innerHTML = `<div class="text-rose-400">Diagnostic error. Please try again.</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
